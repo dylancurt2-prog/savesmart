@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A free savings calculator to help you plan your savings goal.">
+  <title>SaveSmart — Savings Calculator</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --ink: #182230; --muted: #64748b;
+      --green: #147d58; --green-dark: #0d6244; --green-light: #e3f5ec;
+      --border: #e3e9f0; --blue-light: #eaf2ff; --shadow: 0 14px 40px rgba(28, 48, 72, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e8f4ee 0, transparent 36%), var(--bg);
+      color: var(--ink); min-height: 100vh;
+    }
+    .wrap { width: min(100% - 32px, 980px); margin: 0 auto; padding: 34px 0 48px; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:30px; }
+    .brand { font-size:1.2rem; font-weight:850; letter-spacing:-.04em; display:flex; align-items:center; gap:10px; }
+    .logo { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:var(--green); color:white; font-weight:900; }
+    .tag { color:var(--muted); font-size:.85rem; }
+    .hero { margin-bottom:24px; }
+    .eyebrow { color:var(--green); text-transform:uppercase; font-size:.75rem; font-weight:800; letter-spacing:.12em; }
+    h1 { font-size:clamp(2rem, 5vw, 3.3rem); line-height:1.05; letter-spacing:-.055em; margin:10px 0 12px; }
+    .intro { color:var(--muted); font-size:1.05rem; line-height:1.6; max-width:620px; margin:0; }
+    .layout { display:grid; grid-template-columns: 1fr 1.05fr; gap:20px; align-items:start; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:25px; box-shadow:var(--shadow); }
+    h2 { font-size:1.1rem; margin:0 0 20px; letter-spacing:-.02em; }
+    .field { margin:0 0 17px; }
+    label { display:block; font-size:.88rem; font-weight:700; margin-bottom:8px; }
+    .input-wrap { display:flex; align-items:center; border:1px solid #d5dee8; border-radius:12px; overflow:hidden; background:#fff; }
+    .currency { padding:0 12px; color:var(--muted); font-weight:700; background:#f8fafc; border-right:1px solid var(--border); height:46px; display:grid; place-items:center; }
+    input { width:100%; min-width:0; border:0; outline:0; padding:12px 13px; font:inherit; color:var(--ink); height:46px; background:transparent; }
+    .hint { font-size:.78rem; color:var(--muted); margin-top:6px; }
+    button { width:100%; border:0; border-radius:12px; padding:14px 16px; background:var(--green); color:white; font:inherit; font-weight:800; cursor:pointer; margin-top:4px; }
+    button:hover { background:var(--green-dark); }
+    .result { background:linear-gradient(145deg, #0f6b4b, #16845b); color:white; border-radius:18px; padding:22px; }
+    .result-label { color:#d0f1df; font-size:.85rem; font-weight:650; }
+    .big { font-size:clamp(2.3rem, 5vw, 3.5rem); font-weight:900; letter-spacing:-.06em; margin:7px 0 2px; line-height:1.1; }
+    .result-sub { color:#d0f1df; font-size:.9rem; }
+    .progress-head { display:flex; justify-content:space-between; gap:12px; margin:23px 0 9px; font-size:.86rem; font-weight:750; }
+    .track { height:12px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+    .fill { height:100%; background:#a8f0c9; width:0%; border-radius:999px; transition:width .25s; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+    .stat { border:1px solid var(--border); border-radius:14px; padding:15px; }
+    .stat small { color:var(--muted); display:block; margin-bottom:7px; font-size:.78rem; }
+    .stat strong { font-size:1.15rem; letter-spacing:-.025em; }
+    .note { background:var(--blue-light); color:#314a6e; border-radius:13px; padding:14px 15px; font-size:.83rem; line-height:1.5; margin-top:16px; }
+    .foot { text-align:center; color:var(--muted); font-size:.8rem; margin-top:25px; line-height:1.6; }
+    @media (max-width:720px) { .layout { grid-template-columns:1fr; } header { margin-bottom:24px; } .card { padding:20px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand"><div class="logo">S</div> SaveSmart</div>
+      <div class="tag">Free savings planner</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Make your money plan</div>
+      <h1>Small steps.<br>Big savings.</h1>
+      <p class="intro">Set a goal, choose how much to save, and see how long it could take to get there. Your numbers stay in this browser.</p>
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <h2>Your savings plan</h2>
+        <div class="field">
+          <label for="current">Savings you have now</label>
+          <div class="input-wrap"><span class="currency">£</span><input id="current" type="number" min="0" step="0.01" value="55"></div>
+        </div>
+        <div class="field">
+          <label for="weekly">How much you save each week</label>
+          <div class="input-wrap"><span class="currency">£</span><input id="weekly" type="number" min="0" step="0.01" value="20"></div>
+        </div>
+        <div class="field">
+          <label for="goal">Your savings goal</label>
+          <div class="input-wrap"><span class="currency">£</span><input id="goal" type="number" min="1" step="0.01" value="5000"></div>
+          <div class="hint">Choose a goal that matters to you.</div>
+        </div>
+        <button id="calculate" type="button">Update my plan</button>
+      </div>
+
+      <div class="card">
+        <h2>Your results</h2>
+        <div class="result">
+          <div class="result-label">Time to reach your goal</div>
+          <div class="big" id="time">247 weeks</div>
+          <div class="result-sub" id="dateText">About 4 years and 9 months</div>
+          <div class="progress-head"><span>Progress so far</span><span id="percent">1.1%</span></div>
+          <div class="track"><div class="fill" id="bar"></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>Still to save</small><strong id="remaining">£4,945</strong></div>
+          <div class="stat"><small>In 1 year</small><strong id="yearTotal">£1,095</strong></div>
+          <div class="stat"><small>In 6 months</small><strong id="sixTotal">£575</strong></div>
+          <div class="stat"><small>Weekly savings</small><strong id="weeklyOut">£20</strong></div>
+        </div>
+        <div class="note" id="message">Keep going—every week moves you closer.</div>
+      </div>
+    </section>
+    <footer class="foot">SaveSmart is a planning calculator, not financial advice. Results assume you save the same amount each week and don't withdraw money. No account or signup needed.</footer>
+  </main>
+  <script>
+    const current = document.getElementById('current');
+    const weekly = document.getElementById('weekly');
+    const goal = document.getElementById('goal');
+    const money = n => new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP', maximumFractionDigits:2}).format(n);
+    function update() {
+      const c = Math.max(0, Number(current.value) || 0);
+      const w = Math.max(0, Number(weekly.value) || 0);
+      const g = Math.max(1, Number(goal.value) || 1);
+      const remaining = Math.max(0, g-c);
+      const weeks = w > 0 ? Math.ceil(remaining/w) : Infinity;
+      const percent = Math.min(100, Math.max(0, c/g*100));
+      document.getElementById('remaining').textContent = money(remaining);
+      document.getElementById('yearTotal').textContent = money(c+w*52);
+      document.getElementById('sixTotal').textContent = money(c+w*26);
+      document.getElementById('weeklyOut').textContent = money(w);
+      document.getElementById('percent').textContent = percent.toFixed(1)+'%';
+      document.getElementById('bar').style.width = percent+'%';
+      const time = document.getElementById('time');
+      const dateText = document.getElementById('dateText');
+      const message = document.getElementById('message');
+      if (c >= g) {
+        time.textContent = 'Goal reached!';
+        dateText.textContent = 'You have already hit your target.';
+        message.textContent = 'Nice work! Set a new goal whenever you’re ready.';
+      } else if (w === 0) {
+        time.textContent = 'Add weekly savings';
+        dateText.textContent = 'Enter an amount above £0 to estimate your timeline.';
+        message.textContent = 'Even a small regular amount can help you make progress.';
+      } else {
+        time.textContent = weeks.toLocaleString('en-GB')+' weeks';
+        const years = Math.floor(weeks/52);
+        const months = Math.round((weeks%52)*12/52);
+        dateText.textContent = years ? `About ${years} year${years===1?'':'s'}${months ? ' and '+months+' month'+(months===1?'':'s') : ''}` : `About ${Math.max(1,Math.round(weeks*12/52))} month${weeks===1?'':'s'}`;
+        message.textContent = `At this rate, you'll add ${money(w*52)} over 52 weeks, if you keep saving consistently.`;
+      }
+    }
+    document.getElementById('calculate').addEventListener('click', update);
+    [current, weekly, goal].forEach(el => el.addEventListener('input', update));
+    update();
+  </script>
+</body>
+</html>
