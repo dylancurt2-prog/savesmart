@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveSmart — Make your money goals happen</title>
+<meta name="description" content="Free savings goal calculator, weekly planner, compound interest calculator and savings challenges.">
+<style>
+:root{--green:#16794b;--dark:#123b2a;--mint:#e8f7ef;--bg:#f5f8f6;--text:#17251d;--muted:#66756b;--white:#fff;--line:#dce8df;--gold:#f3bd52}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:linear-gradient(120deg,#123b2a,#16794b);color:white;padding:24px 18px 46px}
+nav{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:1.4rem;letter-spacing:-.5px}.logo span{color:#a8e6c1}
+nav a{color:#e6f8ec;text-decoration:none;margin-left:15px;font-size:.93rem}
+.hero{max-width:1050px;margin:45px auto 0;padding:0 18px}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:0 0 14px;max-width:680px;letter-spacing:-1.5px}.hero p{color:#d4ebdd;max-width:650px;font-size:1.08rem;margin:0}
+main{max-width:1050px;margin:-24px auto 50px;padding:0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;background:white;padding:10px;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 28px #123b2a0c;margin-bottom:20px}
+.tab{border:0;background:transparent;padding:10px 14px;border-radius:10px;font:inherit;font-weight:650;color:var(--muted);cursor:pointer}.tab.active{background:var(--mint);color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;box-shadow:0 5px 20px #183b2910}
+.card h2,.card h3{margin:0 0 8px;letter-spacing:-.4px}.sub{color:var(--muted);margin:0 0 20px;font-size:.94rem}
+label{display:block;font-weight:650;font-size:.9rem;margin:13px 0 6px}
+input,select{width:100%;padding:12px 13px;border:1px solid #cbd9cf;border-radius:10px;background:white;color:var(--text);font:inherit}
+input:focus,select:focus{outline:2px solid #7cc59a;border-color:var(--green)}
+button.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;margin-top:16px}
+button.primary:hover{background:var(--dark)}
+.result{background:var(--mint);border-radius:13px;padding:17px;margin-top:18px}.result strong{font-size:1.7rem;color:var(--green);display:block}.muted{color:var(--muted)}
+.progress{height:12px;background:#d7e8dc;border-radius:20px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,#16794b,#7ed29b);width:0%;transition:width .25s}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#f5f8f6;padding:12px;border-radius:11px}.stat small{display:block;color:var(--muted)}.stat b{font-size:1.08rem}
+.challenge{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);padding:15px;border-radius:12px;margin:10px 0}.challenge p{margin:4px 0;color:var(--muted);font-size:.9rem}.challenge input{width:auto}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
+.tip{border-left:4px solid var(--gold);padding:12px 15px;background:#fff8e8;border-radius:8px;margin-top:16px;font-size:.92rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr}.hero{margin-top:30px}.card{padding:19px}nav a{margin-left:0;margin-right:10px}}
+</style>
+</head>
+<body>
+<header>
+<nav><div class="logo">Save<span>Smart</span></div><div><a href="#tools">Tools</a><a href="#challenges">Challenges</a><a href="#about">About</a></div></nav>
+<section class="hero"><h1>Small steps. Big savings goals.</h1><p>Plan what you want to save, see how long it could take, and build a money-saving habit — all with free, simple tools.</p></section>
+</header>
+<main id="tools">
+<div class="tabs" role="tablist">
+<button class="tab active" data-panel="goal">Goal calculator</button><button class="tab" data-panel="weekly">Weekly planner</button><button class="tab" data-panel="interest">Compound interest</button><button class="tab" data-panel="challenges">Savings challenges</button>
+</div>
+<section class="panel active" id="goal">
+<div class="grid">
+<div class="card"><h2>Reach your savings goal</h2><p class="sub">Enter your target and what you can save regularly.</p>
+<label for="goalAmount">Savings goal (£)</label><input id="goalAmount" type="number" min="1" value="500">
+<label for="current">Already saved (£)</label><input id="current" type="number" min="0" value="55">
+<label for="weekly">Saving each week (£)</label><input id="weekly" type="number" min="0" value="20">
+<label for="extra">Extra money per month (£)</label><input id="extra" type="number" min="0" value="0">
+<div class="result"><span class="muted">Estimated time to reach your goal</span><strong id="goalTime">—</strong><span id="goalDate"></span><div class="progress"><div id="goalBar"></div></div><span id="goalProgress" class="muted"></span></div></div>
+<div class="card"><h2>Goal snapshot</h2><p class="sub">A quick look at your plan.</p><div class="statrow"><div class="stat"><small>Still needed</small><b id="needed">£445</b></div><div class="stat"><small>Monthly saving</small><b id="monthly">£87</b></div><div class="stat"><small>In 1 year</small><b id="yearTotal">£1,099</b></div></div><div class="tip">These are estimates, not guarantees. Keep your plan realistic and leave room for things you need to spend money on.</div></div>
+</div>
+</section>
+<section class="panel" id="weekly">
+<div class="grid">
+<div class="card"><h2>Weekly savings planner</h2><p class="sub">Choose a weekly amount and see what it adds up to.</p>
+<label for="planWeekly">Save each week (£)</label><input id="planWeekly" type="number" min="0" value="10">
+<label for="planStart">Starting savings (£)</label><input id="planStart" type="number" min="0" value="0">
+<label for="planWeeks">Plan length</label><select id="planWeeks"><option value="4">4 weeks</option><option value="13">3 months (13 weeks)</option><option value="26">6 months (26 weeks)</option><option value="52" selected>1 year (52 weeks)</option><option value="104">2 years (104 weeks)</option></select>
+<div class="result"><span class="muted">Estimated total at the end</span><strong id="planTotal">£520</strong><span id="planBreakdown"></span></div></div>
+<div class="card"><h2>Make it a habit</h2><p>Try setting aside your planned amount on the same day each week. A small regular amount can build up over time.</p><div class="statrow"><div class="stat"><small>4 weeks</small><b id="p4">£40</b></div><div class="stat"><small>26 weeks</small><b id="p26">£260</b></div><div class="stat"><small>52 weeks</small><b id="p52">£520</b></div></div></div>
+</div>
+</section>
+<section class="panel" id="interest">
+<div class="grid">
+<div class="card"><h2>Compound interest calculator</h2><p class="sub">See how savings might grow if interest is added over time.</p>
+<label for="interestStart">Starting balance (£)</label><input id="interestStart" type="number" min="0" value="100">
+<label for="interestMonthly">Add each month (£)</label><input id="interestMonthly" type="number" min="0" value="20">
+<label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" max="30" step=".1" value="3">
+<label for="years">Years</label><select id="years"><option>1</option><option>2</option><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option></select>
+<div class="result"><span class="muted">Estimated final balance</span><strong id="interestTotal">£1,400</strong><span id="interestGain"></span></div></div>
+<div class="card"><h2>What does compounding mean?</h2><p>Compound interest means you can earn interest on your original savings and on interest that has already been added. The result depends on the rate, how often interest is added, and whether you keep contributing.</p><div class="tip">This calculator is illustrative only. Real accounts may use different rates, fees, or interest schedules. Rates can change.</div></div>
+</div>
+</section>
+<section class="panel" id="challenges">
+<div class="grid">
+<div class="card"><h2>Pick a savings challenge</h2><p class="sub">Choose one that feels manageable, then tick off your progress.</p>
+<div class="challenge"><div><b>£1 a day</b><p>Save £1 daily for 30 days — £30 total.</p></div><input type="checkbox" aria-label="Complete one pound a day challenge"></div>
+<div class="challenge"><div><b>£5 a week</b><p>Save £5 weekly for 12 weeks — £60 total.</p></div><input type="checkbox" aria-label="Complete five pounds a week challenge"></div>
+<div class="challenge"><div><b>Save the spare change</b><p>Put aside a small amount whenever you can for 8 weeks.</p></div><input type="checkbox" aria-label="Complete spare change challenge"></div>
+<div class="challenge"><div><b>No-spend treat week</b><p>Skip optional purchases for a week and save what you would have spent. Keep essentials covered.</p></div><input type="checkbox" aria-label="Complete no spend week challenge"></div>
+<p class="muted">Challenges are ideas, not rules. Don't skip essentials or feel bad if you need to pause.</p></div>
+<div class="card"><h2>Build your own challenge</h2><label for="customAmount">Save (£) each week</label><input id="customAmount" type="number" min="0" value="5"><label for="customWeeks">For how many weeks?</label><input id="customWeeks" type="number" min="1" value="8"><div class="result"><span class="muted">Your challenge total</span><strong id="customTotal">£40</strong><span id="customLine">£5 × 8 weeks</span></div></div>
+</div>
+</section>
+<section class="card" id="about" style="margin-top:20px"><h3>About SaveSmart</h3><p class="muted">SaveSmart is a free, simple set of savings planning tools. Your calculator entries are processed in this page and aren't sent to a server or saved online. Refreshing the page may reset your numbers.</p></section>
+</main>
+<footer>SaveSmart · Free savings tools · Estimates for planning only</footer>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+function num(id){return Math.max(0,Number($(id).value)||0)}
+function goalCalc(){let target=num('goalAmount'),saved=num('current'),weekly=num('weekly'),extra=num('extra');let need=Math.max(0,target-saved),monthly=weekly*52/12+extra,perWeek=weekly+extra*12/52,months=perWeek>0?Math.ceil(need/perWeek*52/12):Infinity;let total=saved+weekly*52+extra*12;
+$('needed').textContent=money(need);$('monthly').textContent=money(monthly);$('yearTotal').textContent=money(total);$('goalProgress').textContent=money(saved)+' saved so far · '+(target>0?Math.min(100,saved/target*100).toFixed(1):0)+'% of goal';
+$('goalBar').style.width=(target>0?Math.min(100,saved/target*100):0)+'%';
+if(need===0){$('goalTime').textContent='Goal reached!';$('goalDate').textContent='Nice work — you have reached your target.'}
+else if(!Number.isFinite(months)){$('goalTime').textContent='Add a weekly amount';$('goalDate').textContent='A regular contribution helps estimate your timeline.'}
+else{$('goalTime').textContent=months+' month'+(months===1?'':'s');let d=new Date();d.setMonth(d.getMonth()+months);$('goalDate').textContent='Estimated around '+d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});}
+}
+function weeklyCalc(){let w=num('planWeekly'),s=num('planStart'),n=num('planWeeks');$('planTotal').textContent=money(s+w*n);$('planBreakdown').textContent=money(s)+' starting amount + '+money(w*n)+' saved over '+n+' weeks';$('p4').textContent=money(s+w*4);$('p26').textContent=money(s+w*26);$('p52').textContent=money(s+w*52)}
+function interestCalc(){let start=num('interestStart'),m=num('interestMonthly'),r=num('rate')/100/12,y=num('years'),balance=start;for(let i=0;i<y*12;i++){balance=balance*(1+r)+m}let contributions=start+m*y*12;$('interestTotal').textContent=money(balance);$('interestGain').textContent=money(Math.max(0,balance-contributions))+' estimated interest growth (assuming steady rate and monthly deposits)'}
+function customCalc(){let a=num('customAmount'),w=Math.max(1,Math.floor(num('customWeeks')));$('customTotal').textContent=money(a*w);$('customLine').textContent=money(a)+' × '+w+' weeks'}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{goalCalc();weeklyCalc();interestCalc();customCalc()}));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.panel));}));
+goalCalc();weeklyCalc();interestCalc();customCalc();
+</script>
+</body>
+</html>
